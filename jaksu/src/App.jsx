@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocalStorage } from "./storage";
 import Calendar from "./Calendar";
+import Hyvinvointi from "./Hyvinvointi";
+import Settings from "./Settings";
 import Jaksu from "./Jaksu";
 import "./App.css";
-import Hyvinvointi from "./Hyvinvointi";
 
-const NAME = "Maija";
+const DEFAULT_SETTINGS = { name: "", theme: "mint", mascot: true };
 
 const MOODS = [
   { id: "iloinen", label: "Iloinen", emoji: "😊" },
@@ -22,7 +23,7 @@ const TIPS = {
   kuormittunut: "Otetaan päivä yksi asia kerrallaan. Se riittää.",
 };
 
-const TABS = ["Koti", "Kalenteri", "Hyvinvointi", "Vinkit"];
+const TABS = ["Koti", "Kalenteri", "Hyvinvointi", "Asetukset"];
 
 // Paikallinen päivämäärä muodossa YYYY-MM-DD
 const todayKey = () => new Date().toLocaleDateString("sv-SE");
@@ -32,8 +33,15 @@ export default function App() {
   const [tab, setTab] = useState("Koti");
   const [moodLog, setMoodLog] = useLocalStorage("jaksu.moods", {});
   const [tasks, setTasks] = useLocalStorage("jaksu.tasks", []);
+  const [storedSettings, setSettings] = useLocalStorage("jaksu.settings", {});
+  const settings = { ...DEFAULT_SETTINGS, ...storedSettings };
   const [selected, setSelected] = useState(moodLog[date] ?? null);
   const [title, setTitle] = useState("");
+
+  // Väriteema asetetaan sivun juureen, jolloin CSS-muuttujat vaihtuvat
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme;
+  }, [settings.theme]);
 
   const isSaved = selected !== null && moodLog[date] === selected;
   const todays = tasks.filter((t) => t.date === date);
@@ -65,15 +73,20 @@ export default function App() {
           <section className="card hero">
             <div className="hero-top">
               <div className="bubble hello">
-                <h2>Hei {NAME}!</h2>
+                <h2>{settings.name ? `Hei ${settings.name}!` : "Hei!"}</h2>
                 <p>Miltä sinusta tuntuu tänään?</p>
+                {!settings.name && (
+                  <button className="link-btn" onClick={() => setTab("Asetukset")}>
+                    Lisää nimesi
+                  </button>
+                )}
               </div>
               <div className="bubble tip" aria-live="polite">
                 {TIPS[selected] ?? TIPS.default}
               </div>
             </div>
 
-            <Jaksu mood={selected} />
+            {settings.mascot && <Jaksu mood={selected} />}
 
             <div className="moods" role="radiogroup" aria-label="Päivän mieliala">
               {MOODS.map((m) => (
@@ -125,16 +138,11 @@ export default function App() {
         </>
       )}
 
-            {tab === "Kalenteri" && <Calendar tasks={tasks} setTasks={setTasks} moodLog={moodLog} today={date} />}
+      {tab === "Kalenteri" && <Calendar tasks={tasks} setTasks={setTasks} moodLog={moodLog} today={date} />}
 
-      {tab === "Hyvinvointi" && <Hyvinvointi date={date} />}
+      {tab === "Hyvinvointi" && <Hyvinvointi date={date} moodLog={moodLog} tasks={tasks} />}
 
-      {tab === "Vinkit" && (
-        <section className="card">
-          <h2>{tab}</h2>
-          <p className="empty">Tämä näkymä tulee myöhemmin.</p>
-        </section>
-      )}
+      {tab === "Asetukset" && <Settings settings={settings} setSettings={setSettings} />}
 
       <nav className="tabs" aria-label="Päävalikko">
         {TABS.map((t) => (

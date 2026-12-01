@@ -253,3 +253,55 @@ body {
 .cell.on.out { opacity: 1; }
 
 .face { box-shadow: 0 0 0 2px #fff; }
+
+.tabs { grid-template-columns: repeat(3, 1fr); }
+
+/* ---- Asetukset ja teemat ---- */
+.tabs { grid-template-columns: repeat(4, 1fr); }
+
+[data-theme="sininen"] {
+  --mint: #e8f0f7; --green-soft: #d3e2f1; --green: #2f5f8f; --ink: #1d2f44; --muted: #5f7288;
+}
+[data-theme="laventeli"] {
+  --mint: #efeaf6; --green-soft: #dcd3ec; --green: #6a4fa3; --ink: #2b2142; --muted: #706585;
+}
+[data-theme="persikka"] {
+  --mint: #f8ede6; --green-soft: #f2d9cb; --green: #b5573a; --ink: #4a2a1e; --muted: #8a6a5d;
+}
+
+.hero { background: linear-gradient(160deg, #ffffff, var(--mint) 55%, #fdeef0); }
+.calm { background: linear-gradient(160deg, #ffffff, var(--green-soft)); }
+.mc-bar { fill: var(--green-soft); }
+
+.field { display: grid; gap: 6px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.field input {
+  padding: 12px 14px; border: 2px solid var(--green-soft); border-radius: 14px;
+  font: inherit; background: #fff; color: var(--ink);
+}
+
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.swatch {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0;
+  border: 2px solid transparent; border-radius: 14px; background: var(--mint); color: var(--ink);
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.swatch i { width: 28px; height: 28px; border-radius: 50%; }
+.swatch[aria-checked="true"] { border-color: var(--green); background: #fff; }
+
+.switch {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  border-radius: 14px; background: var(--mint); font-weight: 600;
+}
+.switch input { width: 20px; height: 20px; accent-color: var(--green); }
+
+.actions { display: grid; gap: 8px; }
+.btn {
+  position: relative; padding: 14px; border: 0; border-radius: 14px;
+  background: var(--green); color: #fff; font: inherit; font-weight: 600;
+  text-align: center; cursor: pointer;
+}
+.btn.soft { background: var(--green-soft); color: var(--ink); }
+.btn.danger { background: var(--pink); color: var(--pink-ink); }
+.btn:focus-within { outline: 3px solid var(--green); outline-offset: 2px; }
+.file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
