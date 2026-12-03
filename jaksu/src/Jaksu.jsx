@@ -1,9 +1,18 @@
-// Jaksu-maskotti. Ilme muuttuu valitun mielialan mukaan.
+// Jaksu-maskotti. Ilme ja väri muuttuvat valitun mielialan mukaan.
+const PALETTES = {
+  default: { light: "#8cc4a2", dark: "#3f7d5c", cheek: "#f4a3b0", cheekOpacity: 0.75 },
+  iloinen: { light: "#9fd4b3", dark: "#3f8f66", cheek: "#f4a3b0", cheekOpacity: 0.75 },
+  neutraali: { light: "#f8e48f", dark: "#d4a92f", cheek: "#f4a3b0", cheekOpacity: 0.75 },
+  vasynyt: { light: "#b9c6f5", dark: "#6479cf", cheek: "#f4a3b0", cheekOpacity: 0.75 },
+  kuormittunut: { light: "#f7b0bc", dark: "#d5586f", cheek: "#ffffff", cheekOpacity: 0.45 },
+};
+
 export default function Jaksu({ mood }) {
   const sleepy = mood === "vasynyt";
   const stressed = mood === "kuormittunut";
   const neutral = mood === "neutraali";
   const happy = mood === "iloinen";
+  const p = PALETTES[mood] ?? PALETTES.default;
 
   const line = { stroke: "#16281f", strokeWidth: 3.5, strokeLinecap: "round", fill: "none" };
 
@@ -17,8 +26,8 @@ export default function Jaksu({ mood }) {
     <svg className="jaksu" viewBox="0 0 160 160" role="img" aria-label="Jaksu-maskotti">
       <defs>
         <linearGradient id="jaksu-body" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8cc4a2" />
-          <stop offset="1" stopColor="#3f7d5c" />
+          <stop offset="0" style={{ stopColor: p.light }} />
+          <stop offset="1" style={{ stopColor: p.dark }} />
         </linearGradient>
         <linearGradient id="jaksu-shine" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
@@ -32,7 +41,7 @@ export default function Jaksu({ mood }) {
 
       {/* lehtimerkki */}
       <circle cx="80" cy="26" r="9" fill="#f4faf6" />
-      <path d="M76 29 C76 22 82 21 85 22 C85 27 81 30 76 29 Z" fill="#3f7d5c" />
+      <path d="M76 29 C76 22 82 21 85 22 C85 27 81 30 76 29 Z" style={{ fill: p.dark }} />
 
       {/* silmät */}
       {sleepy ? (
@@ -58,8 +67,8 @@ export default function Jaksu({ mood }) {
       )}
 
       {/* posket ja suu */}
-      <ellipse cx="47" cy="104" rx="8" ry="5" fill="#f4a3b0" opacity="0.75" />
-      <ellipse cx="113" cy="104" rx="8" ry="5" fill="#f4a3b0" opacity="0.75" />
+      <ellipse cx="47" cy="104" rx="8" ry="5" fill={p.cheek} opacity={p.cheekOpacity} />
+      <ellipse cx="113" cy="104" rx="8" ry="5" fill={p.cheek} opacity={p.cheekOpacity} />
       <path d={mouth} {...line} />
 
       {sleepy && (

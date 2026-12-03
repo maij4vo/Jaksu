@@ -305,3 +305,6 @@ body {
 .btn.danger { background: var(--pink); color: var(--pink-ink); }
 .btn:focus-within { outline: 3px solid var(--green); outline-offset: 2px; }
 .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.jaksu stop { transition: stop-color 0.4s ease; }
+@media (prefers-reduced-motion: reduce) { .jaksu stop { transition: none; } }
